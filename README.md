@@ -1,4 +1,4 @@
-<div align="center"><img src="gigaseek-logo.svg" alt="GIGASEEK Logo" width="420">GIGASEEK
+<div align="center"><img src="GIGASEEK-logo.svg" alt="GIGASEEK Logo" width="420">GIGASEEK
 
 ADVANCED OPEN-SOURCE INTELLIGENCE FRAMEWORK
 
