@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}GIGASEEK OSINT{% endblock %}</title>
+    
+    <!-- Demon theme CSS -->
+    <style>
+        :root {
+            --demon-red: #ff0000;
+            --demon-dark-red: #8b0000;
+            --demon-fire: #ff4500;
+            --demon-ember: #ff8c00;
+            --demon-black: #0a0a0a;
+            --demon-dark: #1a1a1a;
+            --demon-gray: #2a2a2a;
+            --demon-bone: #f5f5dc;
+            --demon-text: #e0e0e0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: var(--demon-black);
+            color: var(--demon-text);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+        }
+        
+        .demon-header {
+            background: linear-gradient(135deg, var(--demon-dark-red) 0%, var(--demon-black) 100%);
+            border-bottom: 2px solid var(--demon-red);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .demon-logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(45deg, var(--demon-red), var(--demon-ember));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.5);
+        }
+        
+        .demon-nav {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .demon-nav a {
+            color: var(--demon-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .demon-nav a:hover {
+            color: var(--demon-red);
+        }
+        
+        .demon-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .demon-card {
+            background: var(--demon-dark);
+            border: 1px solid var(--demon-gray);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            transition: border-color 0.3s;
+        }
+        
+        .demon-card:hover {
+            border-color: var(--demon-red);
+        }
+        
+        .demon-card-title {
+            color: var(--demon-red);
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid var(--demon-gray);
+            padding-bottom: 0.5rem;
+        }
+        
+        .demon-btn {
+            background: linear-gradient(135deg, var(--demon-dark-red), var(--demon-red));
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .demon-btn:hover {
+            background: linear-gradient(135deg, var(--demon-red), var(--demon-fire));
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        .demon-input {
+            background: var(--demon-black);
+            border: 1px solid var(--demon-gray);
+            color: var(--demon-text);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 1rem;
+        }
+        
+        .demon-input:focus {
+            outline: none;
+            border-color: var(--demon-red);
+            box-shadow: 0 0 10px rgba(255, 0, 0, 0.3);
+        }
+        
+        .demon-select {
+            background: var(--demon-black);
+            border: 1px solid var(--demon-gray);
+            color: var(--demon-text);
+            padding: 0.75rem 1rem;
+            border-radius: 4px;
+            width: 100%;
+        }
+        
+        .demon-progress {
+            background: var(--demon-gray);
+            border-radius: 4px;
+            height: 8px;
+            overflow: hidden;
+            margin: 1rem 0;
+        }
+        
+        .demon-progress-bar {
+            background: linear-gradient(90deg, var(--demon-dark-red), var(--demon-red), var(--demon-fire));
+            height: 100%;
+            transition: width 0.3s;
+            box-shadow: 0 0 10px var(--demon-red);
+        }
+        
+        .demon-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        .demon-table th {
+            background: var(--demon-dark-red);
+            color: white;
+            padding: 0.75rem;
+            text-align: left;
+        }
+        
+        .demon-table td {
+            padding: 0.75rem;
+            border-bottom: 1px solid var(--demon-gray);
+        }
+        
+        .demon-table tr:hover {
+            background: var(--demon-gray);
+        }
+        
+        .demon-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+        
+        .demon-badge-success {
+            background: rgba(0, 255, 0, 0.2);
+            color: #00ff00;
+            border: 1px solid #00ff00;
+        }
+        
+        .demon-badge-danger {
+            background: rgba(255, 0, 0, 0.2);
+            color: var(--demon-red);
+            border: 1px solid var(--demon-red);
+        }
+        
+        .demon-badge-warning {
+            background: rgba(255, 165, 0, 0.2);
+            color: orange;
+            border: 1px solid orange;
+        }
+        
+        .demon-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .demon-stat {
+            text-align: center;
+            padding: 1.5rem;
+        }
+        
+        .demon-stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--demon-red);
+        }
+        
+        .demon-stat-label {
+            color: var(--demon-text);
+            opacity: 0.7;
+            margin-top: 0.5rem;
+        }
+        
+        .demon-flash {
+            animation: demonPulse 2s infinite;
+        }
+        
+        @keyframes demonPulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        .demon-loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid var(--demon-gray);
+            border-top-color: var(--demon-red);
+            border-radius: 50%;
+            animation: demonSpin 1s linear infinite;
+        }
+        
+        @keyframes demonSpin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .demon-footer {
+            background: var(--demon-dark);
+            border-top: 1px solid var(--demon-gray);
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .demon-footer a {
+            color: var(--demon-red);
+            text-decoration: none;
+        }
+        
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: var(--demon-black);
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: var(--demon-dark-red);
+            border-radius: 5px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--demon-red);
+        }
+    </style>
+    
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header class="demon-header">
+        <div class="demon-logo">⛧ GIGASEEK</div>
+        <nav class="demon-nav">
+            <a href="/">Home</a>
+            <a href="/scan">New Scan</a>
+            <a href="/api/docs">API</a>
+        </nav>
+    </header>
+    
+    <main class="demon-container">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer class="demon-footer">
+        <p>⛧ GIGASEEK OSINT Framework ⛧</p>
+        <p>Created by <a href="https://github.com/Anonymous-beta">Anonymous-beta</a></p>
+        <p style="opacity: 0.5; margin-top: 0.5rem;">"The demon that crawls the web"</p>
+    </footer>
+    
+    {% block scripts %}{% endblock %}
+</body>
+</html>
