@@ -1,44 +1,64 @@
-<div align="center"><img src="GIGASEEK-logo.svg" alt="GIGASEEK — Official Project Logo" width="440"><h1>GIGASEEK</h1><h3>ADVANCED OPEN-SOURCE INTELLIGENCE FRAMEWORK</h3><p><strong>DISCOVER · ANALYZE · CORRELATE · INVESTIGATE</strong></p><p>
-  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+"></a>
+<div align="center">
+
+<img src="GIGASEEK-logo.svg" alt="GIGASEEK — Official Project Logo" width="440">
+
+<h1>GIGASEEK</h1>
+
+<h3>ADVANCED OPEN-SOURCE INTELLIGENCE FRAMEWORK</h3>
+
+<p><strong>DISCOVER · ANALYZE · CORRELATE · INVESTIGATE</strong></p>
+
+<p>
+  <a href="https://www.python.org/">
+    <img src="https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python 3.10+">
+  </a>
   <img src="https://img.shields.io/badge/PLATFORM-LINUX%20%7C%20TERMUX-black?style=for-the-badge" alt="Linux and Termux">
   <img src="https://img.shields.io/badge/INTERFACE-CLI%20%7C%20TUI%20%7C%20WEB-red?style=for-the-badge" alt="CLI, TUI and Web">
   <img src="https://img.shields.io/badge/FOCUS-OSINT-darkred?style=for-the-badge" alt="OSINT">
-</p><p>
+</p>
+
+<p>
   <a href="#overview">Overview</a> •
   <a href="#features">Features</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#installation">Installation</a> •
   <a href="#usage">Usage</a> •
   <a href="#responsible-use">Responsible Use</a>
-</p><p><strong>Created and maintained by Anonymous-beta</strong></p></div>---
+</p>
 
-TABLE OF CONTENTS
+<p><strong>Created and maintained by Anonymous-beta</strong></p>
 
-- "01. Overview" (#overview)
-- "02. Core Features" (#features)
-- "03. Intelligence Modules" (#modules)
-- "04. Crawler Architecture" (#crawler)
-- "05. Project Architecture" (#architecture)
-- "06. Technology Stack" (#technology)
-- "07. Installation" (#installation)
-- "08. Usage" (#usage)
-- "09. Interfaces" (#interfaces)
-- "10. Configuration" (#configuration)
-- "11. Responsible Use" (#responsible-use)
-- "12. Project Information" (#project-information)
-- "13. Credits" (#credits)
+</div>
+
+---
+
+## Table of Contents
+
+- [01. Overview](#overview)
+- [02. Core Features](#features)
+- [03. Intelligence Modules](#modules)
+- [04. Crawler Architecture](#crawler)
+- [05. Project Architecture](#architecture)
+- [06. Technology Stack](#technology)
+- [07. Installation](#installation)
+- [08. Usage](#usage)
+- [09. Interfaces](#interfaces)
+- [10. Configuration](#configuration)
+- [11. Responsible Use](#responsible-use)
+- [12. Project Information](#project-information)
+- [13. Credits](#credits)
 
 ---
 
 <a id="overview"></a>
 
-01 / OVERVIEW
+## 01 / Overview
 
-GIGASEEK is a modular Open-Source Intelligence (OSINT) framework developed to support digital reconnaissance, web intelligence collection, information extraction, and structured analysis.
+**GIGASEEK** is a modular Open-Source Intelligence (OSINT) framework developed to support digital reconnaissance, web intelligence collection, information extraction, and structured analysis.
 
 Built with Python, GIGASEEK brings together asynchronous web crawling, specialized intelligence modules, data processing, and multiple user interfaces in one extensible environment.
 
-Unlike isolated lookup utilities, GIGASEEK is designed around a crawler-first architecture, allowing investigations to move from individual resources toward broader web discovery and information correlation.
+GIGASEEK follows a crawler-first approach: investigations can move from individual resources toward broader web discovery and information correlation.
 
 The framework is intended for:
 
@@ -48,61 +68,41 @@ The framework is intended for:
 - Digital researchers.
 - Developers and security enthusiasts.
 
-<div align="center">THE WEB LEAVES TRACES. WE CONNECT THEM.
+<div align="center">
 
-</div>---
+**THE WEB LEAVES TRACES. WE CONNECT THEM.**
+
+</div>
+
+---
 
 <a id="features"></a>
 
-02 / CORE FEATURES
+## 02 / Core Features
 
-<table>
-<tr>
-<th width="35%">CAPABILITY</th>
-<th>DESCRIPTION</th>
-</tr>
-<tr>
-<td><strong>Asynchronous Crawling</strong></td>
-<td>Concurrent web requests, link discovery, crawl-depth controls and structured collection.</td>
-</tr>
-<tr>
-<td><strong>Intelligence Engine</strong></td>
-<td>Central orchestration of specialized modules and investigation workflows.</td>
-</tr>
-<tr>
-<td><strong>Information Extraction</strong></td>
-<td>Parsing and organizing information obtained from accessible web resources.</td>
-</tr>
-<tr>
-<td><strong>Domain Reconnaissance</strong></td>
-<td>Infrastructure examination, DNS intelligence and certificate information.</td>
-</tr>
-<tr>
-<td><strong>Cross-Platform Discovery</strong></td>
-<td>Username and public-profile investigation across supported platforms.</td>
-</tr>
-<tr>
-<td><strong>Structured Storage</strong></td>
-<td>Database-backed targets, scans and findings.</td>
-</tr>
-<tr>
-<td><strong>Multiple Interfaces</strong></td>
-<td>Command-line, interactive terminal and browser-based interfaces.</td>
-</tr>
-<tr>
-<td><strong>Modular Architecture</strong></td>
-<td>Independent modules designed to support future integrations.</td>
-</tr>
-</table>---
+| Capability | Description |
+|---|---|
+| **Asynchronous Crawling** | Concurrent web requests, link discovery, crawl-depth controls, and structured collection. |
+| **Intelligence Engine** | Central orchestration of specialized modules and investigation workflows. |
+| **Information Extraction** | Parsing and organizing information obtained from accessible web resources. |
+| **Domain Reconnaissance** | Infrastructure examination, DNS intelligence, and certificate information. |
+| **Cross-Platform Discovery** | Username and public-profile investigation across supported platforms. |
+| **Structured Storage** | Database-backed targets, scans, and findings. |
+| **Multiple Interfaces** | Command-line, interactive terminal, and browser-based interfaces. |
+| **Modular Architecture** | Independent modules designed to support future integrations. |
+
+---
 
 <a id="modules"></a>
 
-03 / INTELLIGENCE MODULES
+## 03 / Intelligence Modules
 
 GIGASEEK includes specialized modules coordinated by its central intelligence engine.
 
 <details open>
-<summary><strong>01 — USERNAME INTELLIGENCE</strong></summary>Investigates username presence across supported websites and services.
+<summary><strong>01 — Username Intelligence</strong></summary>
+
+Investigates username presence across supported websites and services.
 
 Capabilities include:
 
@@ -113,8 +113,12 @@ Capabilities include:
 - Multi-site investigation.
 - Deep scanning options.
 
-</details><details>
-<summary><strong>02 — DOMAIN INTELLIGENCE</strong></summary>Examines publicly accessible domain and infrastructure information.
+</details>
+
+<details>
+<summary><strong>02 — Domain Intelligence</strong></summary>
+
+Examines publicly accessible domain and infrastructure information.
 
 Capabilities include:
 
@@ -127,8 +131,12 @@ Capabilities include:
 - DNS security information.
 - Technology-stack identification.
 
-</details><details>
-<summary><strong>03 — EMAIL INTELLIGENCE</strong></summary>Analyzes email-related information and available public intelligence sources.
+</details>
+
+<details>
+<summary><strong>03 — Email Intelligence</strong></summary>
+
+Analyzes email-related information and available public intelligence sources.
 
 Capabilities include:
 
@@ -139,8 +147,12 @@ Capabilities include:
 - Breach-related correlation.
 - Related email analysis.
 
-</details><details>
-<summary><strong>04 — PHONE INTELLIGENCE</strong></summary>Examines phone-number metadata using numbering information.
+</details>
+
+<details>
+<summary><strong>04 — Phone Intelligence</strong></summary>
+
+Examines phone-number metadata using numbering information.
 
 Capabilities include:
 
@@ -151,8 +163,12 @@ Capabilities include:
 - Timezone information.
 - Number-type classification.
 
-</details><details>
-<summary><strong>05 — SOCIAL INTELLIGENCE</strong></summary>Analyzes publicly accessible social-platform information.
+</details>
+
+<details>
+<summary><strong>05 — Social Intelligence</strong></summary>
+
+Analyzes publicly accessible social-platform information.
 
 Capabilities include:
 
@@ -162,8 +178,12 @@ Capabilities include:
 - Related information correlation.
 - Social-profile investigation.
 
-</details><details>
-<summary><strong>06 — BREACH INTELLIGENCE</strong></summary>Provides breach-related intelligence correlation through available sources.
+</details>
+
+<details>
+<summary><strong>06 — Breach Intelligence</strong></summary>
+
+Provides breach-related intelligence correlation through available sources.
 
 Capabilities include:
 
@@ -173,17 +193,19 @@ Capabilities include:
 - Breach metadata examination.
 - Exposure-related findings.
 
-</details>---
+</details>
+
+---
 
 <a id="crawler"></a>
 
-04 / CRAWLER ARCHITECTURE
+## 04 / Crawler Architecture
 
 The crawler is a central component of GIGASEEK's web intelligence architecture.
 
 It is designed to navigate accessible web resources, discover links, extract content, and organize crawl results for further analysis.
 
-Crawler capabilities
+### Crawler capabilities
 
 - Asynchronous HTTP operations.
 - Configurable crawl depth.
@@ -194,11 +216,12 @@ Crawler capabilities
 - Content extraction.
 - Error handling and crawl reporting.
 
-Collection workflow
+### Collection workflow
 
+```mermaid
 flowchart TD
     A["Investigation Target"] --> B["GIGASEEK Engine"]
-    B --> C["Super Crawler"]
+    B --> C["Crawler"]
     C --> D["URL Discovery"]
     D --> E["HTTP Collection"]
     E --> F["Content Extraction"]
@@ -207,24 +230,25 @@ flowchart TD
     H --> I["Structured Findings"]
     I --> J["Database"]
     J --> K["Investigation Results"]
+```
 
-The actual collection depth and results depend on configuration, network availability, source accessibility and the implementation of individual modules.
+The actual collection depth and results depend on configuration, network availability, source accessibility, and the implementation of individual modules.
 
 ---
 
 <a id="architecture"></a>
 
-05 / PROJECT ARCHITECTURE
+## 05 / Project Architecture
 
-GIGASEEK follows a modular Python project structure.
+GIGASEEK follows a modular Python project structure. The tree below is a conceptual overview; consult the repository for the current, authoritative file layout.
 
+```text
 GIGASEEK/
 │
 ├── assets/
-│   └── gigaseek-logo.svg
+│   └── GIGASEEK-logo.svg
 │
 ├── gigaseek/
-│   │
 │   ├── core/
 │   │   ├── crawler.py
 │   │   ├── database.py
@@ -262,170 +286,166 @@ GIGASEEK/
 ├── run.py
 ├── LICENSE
 └── README.md
+```
 
-Component responsibilities
+### Component responsibilities
 
-COMPONENT| RESPONSIBILITY
-"core/"| Crawling, extraction, resolution, database and engine
-"modules/"| Specialized intelligence operations
-"utils/"| HTTP handling, parsing, validation and logging
-"config.py"| Configuration management
-"cli.py"| Command-line interface
-"tui.py"| Interactive terminal interface
-"web/"| Browser-based application
-"run.py"| Main application launcher
+| Component | Responsibility |
+|---|---|
+| `core/` | Crawling, extraction, resolution, database, and engine components. |
+| `modules/` | Specialized intelligence operations. |
+| `utils/` | HTTP handling, parsing, validation, and logging. |
+| `config.py` | Configuration management. |
+| `cli.py` | Command-line interface. |
+| `tui.py` | Interactive terminal interface. |
+| `web/` | Browser-based application. |
+| `run.py` | Application entry point, where implemented. |
 
 ---
 
 <a id="technology"></a>
 
-06 / TECHNOLOGY STACK
+## 06 / Technology Stack
 
-GIGASEEK is built around a Python-based technology ecosystem.
+The following technologies are identified in the project documentation and dependency plan. Confirm the current `requirements.txt` for the exact installed dependencies.
 
-TECHNOLOGY| PURPOSE
-Python| Primary development language
-aiohttp| Asynchronous HTTP operations
-Rich| Terminal presentation
-Textual| Terminal interface components
-Click| Command-line interface
-BeautifulSoup4| HTML parsing
-lxml| HTML and XML processing
-dnspython| DNS operations
-phonenumbers| Phone-number metadata
-Flask| Web application
-Flask-SocketIO| Real-time web communication
-SQLite / aiosqlite| Database operations
-SQLAlchemy| Database abstraction
-Pydantic| Configuration and data validation
-orjson| JSON processing
-PyYAML| YAML configuration
+| Technology | Purpose |
+|---|---|
+| Python | Primary development language. |
+| aiohttp | Asynchronous HTTP operations. |
+| Rich | Terminal presentation. |
+| Textual | Terminal interface components. |
+| Click | Command-line interface. |
+| BeautifulSoup4 | HTML parsing. |
+| lxml | HTML and XML processing. |
+| dnspython | DNS operations. |
+| phonenumbers | Phone-number metadata. |
+| Flask | Web application. |
+| Flask-SocketIO | Real-time web communication. |
+| SQLite / aiosqlite | Database operations. |
+| SQLAlchemy | Database abstraction. |
+| Pydantic | Configuration and data validation. |
+| orjson | JSON processing. |
+| PyYAML | YAML configuration. |
 
 ---
 
 <a id="installation"></a>
 
-07 / INSTALLATION
+## 07 / Installation
 
-Requirements
+### Requirements
 
 - Python 3.10 or newer.
 - Git.
 - Internet connectivity for online intelligence collection.
 - Linux or Termux environment.
 
-Step 1 — Clone the repository
+### Step 1 — Clone the repository
 
+```bash
 git clone https://github.com/anonymous-beta/GIGASEEK.git
-
 cd GIGASEEK
+```
 
-Step 2 — Create a virtual environment
+### Step 2 — Create a virtual environment
 
+```bash
 python -m venv venv
+```
 
-Step 3 — Activate the environment
+### Step 3 — Activate the environment
 
-Linux:
+**Linux:**
 
+```bash
 source venv/bin/activate
+```
 
-Termux:
+**Termux:**
 
+```bash
 source venv/bin/activate
+```
 
-Step 4 — Install dependencies
+### Step 4 — Install dependencies
 
+```bash
 python -m pip install --upgrade pip
-
 pip install -r requirements.txt
+```
 
-Step 5 — Launch GIGASEEK
+### Step 5 — Launch
 
+```bash
 python run.py
+```
 
 ---
 
 <a id="usage"></a>
 
-08 / USAGE
+## 08 / Usage
 
-GIGASEEK provides multiple ways to interact with its intelligence engine.
+GIGASEEK provides multiple ways to interact with its intelligence engine. The exact commands depend on the current launcher implementation.
 
-Command-line interface
+### Command-line interface
 
-Launch the CLI:
+Launch the application:
 
+```bash
 python run.py
+```
 
-Display available commands:
+If supported by the current launcher, display its help:
 
+```bash
 python run.py --help
+```
 
-The CLI provides commands for supported investigation modules.
+### Interactive terminal interface
 
-For example:
+If the launcher exposes a TUI subcommand:
 
-python run.py username example_user
-
-Interactive terminal interface
-
-Launch the TUI:
-
+```bash
 python run.py tui
+```
 
-The interactive terminal interface provides a menu-driven environment for:
+### Web dashboard
 
-- Username investigations.
-- Email investigations.
-- Phone investigations.
-- Domain investigations.
-- Social intelligence.
-- Breach correlation.
-- Full scans.
-- Results and statistics.
+If the launcher exposes a web subcommand:
 
-Web dashboard
-
-Launch the browser interface:
-
+```bash
 python run.py web
+```
 
-Follow the local server address displayed in the terminal.
+Follow the local server address printed by the application.
+
+> **Note:** These are documented launch examples, not a guarantee that every subcommand is implemented in every repository revision. Check the current launcher and its help output.
 
 ---
 
 <a id="interfaces"></a>
 
-09 / INTERFACES
+## 09 / Interfaces
 
-<div align="center"><table>
-<tr>
-<td align="center" width="33%">
-<h3>CLI</h3>
-<strong>COMMAND LINE</strong>
-<p>Direct terminal operations and command-based investigations.</p>
-</td>
-<td align="center" width="33%">
-<h3>TUI</h3>
-<strong>INTERACTIVE TERMINAL</strong>
-<p>Menu-driven terminal interface with live progress presentation.</p>
-</td>
-<td align="center" width="33%">
-<h3>WEB</h3>
-<strong>BROWSER DASHBOARD</strong>
-<p>Browser-based interaction through the Flask application.</p>
-</td>
-</tr>
-</table></div>---
+| Interface | Purpose |
+|---|---|
+| **CLI** | Direct terminal operations and command-based workflows. |
+| **TUI** | Interactive, menu-driven terminal experience. |
+| **Web** | Browser-based interaction through the web application. |
+
+Availability and launch commands depend on the current implementation in the repository.
+
+---
 
 <a id="configuration"></a>
 
-10 / CONFIGURATION
+## 10 / Configuration
 
-GIGASEEK provides centralized configuration through its configuration system.
+Configuration options depend on the current application version and its configuration files.
 
-Configuration areas include:
+Areas that may be configurable include:
 
 - Crawler settings.
 - Request concurrency.
@@ -436,24 +456,22 @@ Configuration areas include:
 - Module availability.
 - Database settings.
 
-The configuration system uses Pydantic models and supports YAML-based configuration.
-
-Users should review their configuration before performing extensive collection operations.
+Review the repository's configuration files before changing runtime behaviour or performing extensive collection operations.
 
 ---
 
 <a id="responsible-use"></a>
 
-11 / RESPONSIBLE USE
+## 11 / Responsible Use
 
-GIGASEEK is intended for legitimate OSINT research, cybersecurity education, authorized reconnaissance and investigations involving publicly accessible information.
+GIGASEEK is intended for legitimate OSINT research, cybersecurity education, authorized reconnaissance, and investigations involving publicly accessible information.
 
-Users must comply with applicable laws, privacy requirements, platform policies and authorization boundaries.
+Users must comply with applicable laws, privacy requirements, platform policies, and authorization boundaries.
 
-Do not use GIGASEEK to:
+**Do not use GIGASEEK to:**
 
 - Access accounts or systems without authorization.
-- Harass, stalk, threaten or target individuals.
+- Harass, stalk, threaten, or target individuals.
 - Circumvent access controls.
 - Collect or distribute private information unlawfully.
 - Conduct unauthorized security testing.
@@ -464,37 +482,52 @@ The responsibility for how this software is used rests with the operator.
 
 <a id="project-information"></a>
 
-12 / PROJECT INFORMATION
+## 12 / Project Information
 
-<table>
-<tr><td><strong>Project</strong></td><td>GIGASEEK</td></tr>
-<tr><td><strong>Category</strong></td><td>Open-Source Intelligence Framework</td></tr>
-<tr><td><strong>Version</strong></td><td>1.0.0</td></tr>
-<tr><td><strong>Language</strong></td><td>Python</td></tr>
-<tr><td><strong>Primary Focus</strong></td><td>Web Intelligence and Crawling</td></tr>
-<tr><td><strong>Interfaces</strong></td><td>CLI / TUI / Web</td></tr>
-<tr><td><strong>Environments</strong></td><td>Linux / Termux</td></tr>
-<tr><td><strong>Creator</strong></td><td>Anonymous-beta</td></tr>
-<tr><td><strong>Repository</strong></td><td><a href="https://github.com/anonymous-beta/GIGASEEK">GitHub Repository</a></td></tr>
-</table>---
-
-<a id="credits"></a>
-
-13 / CREDITS
-
-GIGASEEK is an independently developed project by Anonymous-beta.
-
-The project draws inspiration from the wider open-source OSINT and cybersecurity ecosystem, including:
-
-- "DetectDee" (https://github.com/Yvesssn/DetectDee)
-- "Maigret" (https://github.com/soxoj/maigret)
-- "Linkook" (https://github.com/JackJuly/linkook)
-- "Naminter" (https://github.com/3xp0rt/Naminter)
-
-All referenced projects retain their respective ownership, attribution and licensing.
+| Detail | Information |
+|---|---|
+| Project | GIGASEEK |
+| Category | Open-Source Intelligence Framework |
+| Language | Python |
+| Primary focus | Web intelligence and crawling |
+| Intended interfaces | CLI / TUI / Web |
+| Intended environments | Linux / Termux |
+| Creator | Anonymous-beta |
+| Repository | [GitHub — GIGASEEK](https://github.com/anonymous-beta/GIGASEEK) |
 
 ---
 
-<div align="center"><img src="GIGASEEK-logo.svg" alt="GIGASEEK" width="160"><h2>GIGASEEK</h2><h3>THE WEB LEAVES TRACES. WE CONNECT THEM.</h3><p><strong>BUILT FOR DISCOVERY. ENGINEERED FOR INTELLIGENCE.</strong></p><p>Developed by <strong>Anonymous-beta</strong></p><p>© 2026 Anonymous-beta. All rights reserved.</p><a href="https://github.com/anonymous-beta/GIGASEEK">VISIT THE REPOSITORY</a>
+<a id="credits"></a>
+
+## 13 / Credits
+
+GIGASEEK is an independently developed project by **Anonymous-beta**.
+
+The project draws inspiration from the wider open-source OSINT and cybersecurity ecosystem, including:
+
+- [DetectDee](https://github.com/Yvesssn/DetectDee)
+- [Maigret](https://github.com/soxoj/maigret)
+- [Linkook](https://github.com/JackJuly/linkook)
+- [Naminter](https://github.com/3xp0rt/Naminter)
+
+All referenced projects retain their respective ownership, attribution, and licensing.
+
+---
+
+<div align="center">
+
+<img src="GIGASEEK-logo.svg" alt="GIGASEEK" width="160">
+
+<h2>GIGASEEK</h2>
+
+<h3>THE WEB LEAVES TRACES. WE CONNECT THEM.</h3>
+
+<p><strong>BUILT FOR DISCOVERY. ENGINEERED FOR INTELLIGENCE.</strong></p>
+
+<p>Developed by <strong>Anonymous-beta</strong></p>
+
+<p>© 2026 Anonymous-beta</p>
+
+<a href="https://github.com/anonymous-beta/GIGASEEK">VISIT THE REPOSITORY</a>
 
 </div>
