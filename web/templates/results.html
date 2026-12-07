@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+
+{% block title %}Results — GIGASEEK{% endblock %}
+
+{% block content %}
+<div class="demon-card">
+    <h2 class="demon-card-title">⛧ Scan Results</h2>
+    <p>Target ID: <strong style="color: #ff4500;">{{ target_id }}</strong></p>
+</div>
+
+<div id="results-container">
+    <div class="demon-card">
+        <p style="text-align: center; opacity: 0.5;">Loading results...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+const targetId = {{ target_id }};
+
+async function loadResults() {
+    try {
+        const response = await fetch(`/api/results/${targetId}`);
+        const data = await response.json();
+        
+        displayResults(data);
+    } catch (e) {
+        document.getElementById('results-container').innerHTML = `
+            <div class="demon-card">
+                <p style="color: #ff0000;">Error loading results: ${e.message}</p>
+            </div>
+        `;
+    }
+}
+
+function displayResults(data) {
+    const container = document.getElementById('results-container');
+    
+    if (!data.findings || data.findings.length === 0) {
+        container.innerHTML = `
+            <div class="demon-card">
+                <p style="text-align: center;">No findings for this target.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    // Group by type
+    const byType = {};
+    data.findings.forEach(f => {
+        if (!byType[f.data_type]) byType[f.data_type] = [];
+        byType[f.data_type].push(f);
+    });
+    
+    let html = '';
+    
+    for (const [type, findings] of Object.entries(byType)) {
+        html += `
+            <div class="demon-card">
+                <h3 style="color: #ff4500; margin-bottom: 1rem;">${type} (${findings.length})</h3>
+                <table class="demon-table">
+                    <thead>
+                        <tr>
+                            <th>Value</th>
+                            <th>Source</th>
+                            <th>Confidence</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+        `;
+        
+        findings.slice(0, 20).forEach(f => {
+            html += `
+                <tr>
+                    <td>${escapeHtml(f.data_value)}</td>
+                    <td>${escapeHtml(f.source)}</td>
+                    <td><span class="demon-badge ${f.confidence >= 80 ? 'demon-badge-success' : f.confidence >= 50 ? 'demon-badge-warning' : 'demon-badge-danger'}">${f.confidence}%</span></td>
+                </tr>
+            `;
+        });
+        
+        if (findings.length > 20) {
+            html += `<tr><td colspan="3" style="text-align: center; opacity: 0.5;">... and ${findings.length - 20} more</td></tr>`;
+        }
+        
+        html += `
+                    </tbody>
+                </table>
+            </div>
+        `;
+    }
+    
+    container.innerHTML = html;
+}
+
+function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+}
+
+loadResults();
+</script>
+{% endblock %}
