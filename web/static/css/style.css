@@ -1,0 +1,15 @@
+/* GIGASEEK Demon Theme Styles */
+
+:root {
+    --demon-red: #ff0000;
+    --demon-dark-red: #8b0000;
+    --demon-fire: #ff4500;
+    --demon-ember: #ff8c00;
+    --demon-black: #0a0a0a;
+    --demon-dark: #1a1a1a;
+    --demon-gray: #2a2a2a;
+    --demon-bone: #f5f5dc;
+    --demon-text: #e0e0e0;
+}
+
+/* Additional custom styles can go here */
