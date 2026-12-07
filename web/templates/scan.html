@@ -1,0 +1,204 @@
+{% extends "base.html" %}
+
+{% block title %}New Scan — GIGASEEK{% endblock %}
+
+{% block content %}
+<div class="demon-card">
+    <h2 class="demon-card-title">⛧ New Scan</h2>
+    
+    <form id="scan-form">
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ff4500;">Target Type</label>
+            <select class="demon-select" id="scan-type">
+                <option value="username">Username</option>
+                <option value="email">Email Address</option>
+                <option value="phone">Phone Number</option>
+                <option value="domain">Domain Name</option>
+                <option value="social">Social Media</option>
+            </select>
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ff4500;">Target</label>
+            <input type="text" class="demon-input" id="scan-target" placeholder="Enter username, email, phone, or domain...">
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                <input type="checkbox" id="scan-deep" checked>
+                <span>Deep Scan (variations, correlation, extended sources)</span>
+            </label>
+        </div>
+        
+        <div style="margin-bottom: 1rem;">
+            <label style="display: block; margin-bottom: 0.5rem; color: #ff4500;">Modules (optional)</label>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="module" value="username" checked> Username
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="module" value="email" checked> Email
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="module" value="phone" checked> Phone
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="module" value="domain" checked> Domain
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="module" value="social" checked> Social
+                </label>
+                <label style="display: flex; align-items: center; gap: 0.5rem;">
+                    <input type="checkbox" name="module" value="breach" checked> Breach
+                </label>
+            </div>
+        </div>
+        
+        <button type="submit" class="demon-btn" style="width: 100%;">⛧ Start Scan</button>
+    </form>
+</div>
+
+<div id="scan-progress" class="demon-card" style="display: none;">
+    <h2 class="demon-card-title">⛧ Scan Progress</h2>
+    
+    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+        <div class="demon-loading"></div>
+        <span id="progress-status">Initializing...</span>
+    </div>
+    
+    <div class="demon-progress">
+        <div class="demon-progress-bar" id="progress-bar" style="width: 0%"></div>
+    </div>
+    
+    <div style="display: flex; justify-content: space-between; opacity: 0.7;">
+        <span id="progress-current">—</span>
+        <span id="progress-percent">0%</span>
+    </div>
+    
+    <div id="progress-findings" style="margin-top: 1rem; color: #ff4500;">
+        Findings: 0
+    </div>
+</div>
+
+<div id="scan-results" class="demon-card" style="display: none;">
+    <h2 class="demon-card-title">⛧ Scan Results</h2>
+    <div id="results-content"></div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+<script>
+const socket = io();
+let currentScanId = null;
+
+// Check for scan_id in URL
+const urlParams = new URLSearchParams(window.location.search);
+const scanIdFromUrl = urlParams.get('scan_id');
+if (scanIdFromUrl) {
+    joinScan(scanIdFromUrl);
+}
+
+document.getElementById('scan-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const type = document.getElementById('scan-type').value;
+    const target = document.getElementById('scan-target').value;
+    const deep = document.getElementById('scan-deep').checked;
+    const modules = Array.from(document.querySelectorAll('input[name="module"]:checked'))
+        .map(cb => cb.value);
+    
+    if (!target) {
+        alert('Please enter a target');
+        return;
+    }
+    
+    try {
+        const response = await fetch('/api/scan', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({type, target, deep, modules}),
+        });
+        
+        const data = await response.json();
+        
+        if (data.scan_id) {
+            currentScanId = data.scan_id;
+            joinScan(data.scan_id);
+        }
+    } catch (e) {
+        alert('Failed to start scan: ' + e.message);
+    }
+});
+
+function joinScan(scanId) {
+    socket.emit('join_scan', {scan_id: scanId});
+    
+    document.getElementById('scan-progress').style.display = 'block';
+    document.getElementById('scan-results').style.display = 'none';
+    
+    // Update URL
+    window.history.pushState({}, '', `/scan?scan_id=${scanId}`);
+}
+
+socket.on('scan_progress', (data) => {
+    if (data.scan_id !== currentScanId) return;
+    
+    const progress = data.progress;
+    const percent = Math.round((progress.completed_modules / progress.total_modules) * 100);
+    
+    document.getElementById('progress-bar').style.width = percent + '%';
+    document.getElementById('progress-percent').textContent = percent + '%';
+    document.getElementById('progress-current').textContent = progress.current_module || '—';
+    document.getElementById('progress-findings').textContent = `Findings: ${progress.findings_so_far}`;
+    document.getElementById('progress-status').textContent = `Scanning... (${progress.completed_modules}/${progress.total_modules} modules)`;
+});
+
+socket.on('scan_complete', (data) => {
+    if (data.scan_id !== currentScanId) return;
+    
+    document.getElementById('progress-bar').style.width = '100%';
+    document.getElementById('progress-percent').textContent = '100%';
+    document.getElementById('progress-status').textContent = 'Scan complete!';
+    document.getElementById('progress-findings').textContent = `Total findings: ${data.total_findings}`;
+    
+    // Show results
+    displayResults(data.results);
+});
+
+socket.on('scan_error', (data) => {
+    if (data.scan_id !== currentScanId) return;
+    
+    document.getElementById('progress-status').textContent = 'Error: ' + data.error;
+    document.getElementById('progress-status').style.color = '#ff0000';
+});
+
+function displayResults(results) {
+    const container = document.getElementById('results-content');
+    container.innerHTML = '';
+    
+    results.forEach(result => {
+        const div = document.createElement('div');
+        div.style.marginBottom = '1rem';
+        div.style.padding = '1rem';
+        div.style.background = '#1a1a1a';
+        div.style.borderRadius = '4px';
+        div.style.borderLeft = '3px solid #ff0000';
+        
+        const status = result.error ? '✗' : '✓';
+        const statusColor = result.error ? '#ff0000' : '#00ff00';
+        
+        div.innerHTML = `
+            <div style="display: flex; justify-content: space-between; align-items: center;">
+                <strong style="color: #ff4500;">${result.module.toUpperCase()}</strong>
+                <span style="color: ${statusColor};">${status} ${result.findings_count} findings (${result.duration.toFixed(2)}s)</span>
+            </div>
+        `;
+        
+        container.appendChild(div);
+    });
+    
+    document.getElementById('scan-results').style.display = 'block';
+}
+</script>
+{% endblock %}
