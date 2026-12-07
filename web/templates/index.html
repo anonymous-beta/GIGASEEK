@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}GIGASEEK — Demon OSINT Framework{% endblock %}
+
+{% block content %}
+<div style="text-align: center; padding: 3rem 0;">
+    <h1 style="font-size: 4rem; background: linear-gradient(45deg, #ff0000, #ff8c00); -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem;">
+        ⛧ GIGASEEK ⛧
+    </h1>
+    <p style="font-size: 1.3rem; opacity: 0.8; margin-bottom: 2rem;">
+        Demon-themed OSINT framework with super crawler capabilities
+    </p>
+    <p style="opacity: 0.6;">
+        Creator: <strong style="color: #ff0000;">Anonymous-beta</strong>
+    </p>
+</div>
+
+<div class="demon-grid">
+    <div class="demon-card demon-stat">
+        <div class="demon-stat-value" id="stat-targets">—</div>
+        <div class="demon-stat-label">Targets Scanned</div>
+    </div>
+    
+    <div class="demon-card demon-stat">
+        <div class="demon-stat-value" id="stat-findings">—</div>
+        <div class="demon-stat-label">Total Findings</div>
+    </div>
+    
+    <div class="demon-card demon-stat">
+        <div class="demon-stat-value" id="stat-scans">—</div>
+        <div class="demon-stat-label">Scans Completed</div>
+    </div>
+    
+    <div class="demon-card demon-stat">
+        <div class="demon-stat-value" id="stat-sites">50K+</div>
+        <div class="demon-stat-label">Sites in Database</div>
+    </div>
+</div>
+
+<div class="demon-card">
+    <h2 class="demon-card-title">⛧ Quick Scan</h2>
+    <form id="quick-scan-form">
+        <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+            <select class="demon-select" id="scan-type" style="flex: 1; min-width: 150px;">
+                <option value="username">Username</option>
+                <option value="email">Email</option>
+                <option value="phone">Phone</option>
+                <option value="domain">Domain</option>
+            </select>
+            <input type="text" class="demon-input" id="scan-target" placeholder="Enter target..." style="flex: 2; min-width: 200px;">
+            <button type="submit" class="demon-btn">⛧ Scan</button>
+        </div>
+    </form>
+</div>
+
+<div class="demon-card">
+    <h2 class="demon-card-title">⛧ Features</h2>
+    <div class="demon-grid">
+        <div>
+            <h3 style="color: #ff4500;">👤 Username OSINT</h3>
+            <p>Enumerate usernames across 50,000+ websites with pattern matching and variation analysis.</p>
+        </div>
+        <div>
+            <h3 style="color: #ff4500;">📧 Email OSINT</h3>
+            <p>Breach checking, account correlation, Gravatar analysis, and pattern detection.</p>
+        </div>
+        <div>
+            <h3 style="color: #ff4500;">📱 Phone OSINT</h3>
+            <p>Carrier lookup, geolocation, social media correlation, and validation.</p>
+        </div>
+        <div>
+            <h3 style="color: #ff4500;">🌐 Domain OSINT</h3>
+            <p>Infrastructure analysis, subdomain enumeration, SSL certificates, tech stack detection.</p>
+        </div>
+        <div>
+            <h3 style="color: #ff4500;">💾 Breach Check</h3>
+            <p>Check targets against Have I Been Pwned, Dehashed, and other breach databases.</p>
+        </div>
+        <div>
+            <h3 style="color: #ff4500;">🕸️ Super Crawler</h3>
+            <p>Intelligent web crawling with data extraction and correlation engine.</p>
+        </div>
+    </div>
+</div>
+
+<div class="demon-card">
+    <h2 class="demon-card-title">⛧ API Endpoints</h2>
+    <table class="demon-table">
+        <thead>
+            <tr>
+                <th>Endpoint</th>
+                <th>Method</th>
+                <th>Description</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>/api/status</code></td>
+                <td>GET</td>
+                <td>Check API status</td>
+            </tr>
+            <tr>
+                <td><code>/api/scan</code></td>
+                <td>POST</td>
+                <td>Start a new scan</td>
+            </tr>
+            <tr>
+                <td><code>/api/scan/&lt;scan_id&gt;</code></td>
+                <td>GET</td>
+                <td>Get scan status</td>
+            </tr>
+            <tr>
+                <td><code>/api/results</code></td>
+                <td>GET</td>
+                <td>Get all results</td>
+            </tr>
+            <tr>
+                <td><code>/api/stats</code></td>
+                <td>GET</td>
+                <td>Get statistics</td>
+            </tr>
+            <tr>
+                <td><code>/api/modules</code></td>
+                <td>GET</td>
+                <td>Get loaded modules</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.socket.io/4.5.0/socket.io.min.js"></script>
+<script>
+// Load stats on page load
+async function loadStats() {
+    try {
+        const response = await fetch('/api/stats');
+        const data = await response.json();
+        
+        document.getElementById('stat-targets').textContent = data.database?.total_targets || 0;
+        document.getElementById('stat-findings').textContent = data.database?.total_findings || 0;
+        document.getElementById('stat-scans').textContent = data.database?.total_scans || 0;
+    } catch (e) {
+        console.error('Failed to load stats:', e);
+    }
+}
+
+loadStats();
+
+// Quick scan form
+document.getElementById('quick-scan-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    const type = document.getElementById('scan-type').value;
+    const target = document.getElementById('scan-target').value;
+    
+    if (!target) return;
+    
+    try {
+        const response = await fetch('/api/scan', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({type, target, deep: true}),
+        });
+        
+        const data = await response.json();
+        
+        if (data.scan_id) {
+            window.location.href = `/scan?scan_id=${data.scan_id}`;
+        }
+    } catch (e) {
+        alert('Scan failed: ' + e.message);
+    }
+});
+</script>
+{% endblock %}
